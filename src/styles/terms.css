@@ -1,0 +1,116 @@
+/* The panel is positioned against the whole "I agree" block, so it always fits inside the form. */
+.terms {
+  position: relative;
+}
+
+.terms__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.terms-pop {
+  display: contents;
+}
+
+.terms-pop__trigger {
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.terms-pop__trigger:hover,
+.terms-pop__trigger:focus-visible {
+  text-decoration-style: solid;
+}
+
+.terms-pop__panel {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  z-index: 30;
+  padding-bottom: 10px;
+}
+
+.terms-pop__card {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(24, 61, 54, 0.18);
+}
+
+.terms-pop__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.terms-pop__updated {
+  margin: 2px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.terms-pop__scroll {
+  max-height: min(320px, 45vh);
+  padding-right: 8px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--green);
+}
+
+.terms-pop__scroll:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.terms-pop__scroll h4 {
+  margin: 14px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.terms-pop__scroll section:first-child h4 {
+  margin-top: 0;
+}
+
+.terms-pop__scroll p {
+  margin: 0 0 6px;
+}
+
+.terms-pop__scroll ul {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.terms-pop__scroll li {
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terms-pop__panel {
+    animation: terms-pop-in 0.12s ease-out;
+  }
+}
+
+@keyframes terms-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

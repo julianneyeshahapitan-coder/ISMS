@@ -1,0 +1,33 @@
+.store-steps {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.store-card {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.store-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.store-card p {
+  margin: 4px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.store-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}

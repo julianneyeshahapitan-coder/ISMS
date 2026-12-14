@@ -1,0 +1,141 @@
+/* ---------- Full-screen, responsive layout ---------- */
+
+/* Pages with the app header fill the whole window height. */
+#root:has(.app-header) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root:has(.app-header) > main {
+  flex: 1;
+}
+
+header.app-header {
+  padding: 14px clamp(16px, 4vw, 48px);
+}
+
+.app-header__search {
+  max-width: 720px;
+}
+
+a.icon-btn,
+a.hub-back {
+  text-decoration: none;
+}
+
+/* Content uses the full width on laptop, tablet and phone. */
+main.app-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px clamp(16px, 4vw, 48px) 64px;
+}
+
+/* Leave room so the bottom bar never covers content. */
+body:has(.bottom-nav) main.app-main {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Account hub: cards flow into as many columns as fit. */
+main.app-main.hub {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+main.app-main.hub > * {
+  margin: 0;
+}
+
+main.app-main.hub > .hub-banner,
+main.app-main.hub > .hub-subhead,
+main.app-main.hub > .account-panel {
+  grid-column: 1 / -1;
+}
+
+/* Section panels: blocks sit side by side when there is room. */
+.account-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.account-panel > * {
+  min-width: 0;
+}
+
+.account-panel .panel-block + .panel-block {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ---------- Bottom navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 8px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.bottom-nav__item:hover {
+  color: var(--green);
+}
+
+.bottom-nav__item--active {
+  color: var(--green);
+  box-shadow: inset 0 3px 0 var(--green);
+}
+
+@media (max-width: 700px) {
+  .app-header__user {
+    display: none;
+  }
+}
+
+/* hub-flex: each row of cards stretches to fill the full width */
+main.app-main.hub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+  align-content: flex-start;
+}
+
+main.app-main.hub > .hub-card {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+main.app-main.hub > .hub-card--wide,
+main.app-main.hub > .hub-banner,
+main.app-main.hub > .hub-subhead,
+main.app-main.hub > .account-panel {
+  flex: 1 1 100%;
+}

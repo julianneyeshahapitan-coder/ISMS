@@ -1,0 +1,21 @@
+:root {
+  --green: #183d36;
+  --cream: #fcfaf6;
+  --lime: #d8ee6c;
+  --border: #d9d9d3;
+  --muted: #5b6b66;
+  --error: #b3261e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--green);
+  background: var(--cream);
+}
