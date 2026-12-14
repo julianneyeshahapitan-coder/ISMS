@@ -42,3 +42,6 @@ seed-demo.mjs
 about-v2*
 captcha.mjs
 captcha.json
+isms-update/
+signup-form.txt
+server/src/

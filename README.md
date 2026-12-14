@@ -7,7 +7,7 @@ by **Julianne Yesha A. Hapitan**, BSCS 3A, Sultan Kudarat State University, Isul
 
 ## Features
 
-- Student sign-up with school ID photo, checked by an admin against the school roster
+- Student sign-up with a school ID photo and a captcha, checked by an admin against the school roster
 - Student stores with products, photos, options and categories
 - Cart and checkout (meet-up or delivery with a shipping fee), cash payment
 - Vouchers: percent, fixed amount, or free shipping
@@ -26,13 +26,21 @@ by **Julianne Yesha A. Hapitan**, BSCS 3A, Sultan Kudarat State University, Isul
 
 1. Install Node.js and MySQL (XAMPP works).
 2. Create the database and load the schema:
+
+~~~
 mysql -u root -e "CREATE DATABASE isms"
 mysql -u root isms < isms-schema.sql
+~~~
+
 3. Copy `.env.example` to `.env` and fill in the values (database, session secret, optional Gmail SMTP for password reset).
-4. Install and run:
+4. Install and run (use two terminals):
+
+~~~
 npm install
 npm run server
 npm run dev
+~~~
+
 5. Open http://localhost:5173. The API runs on http://localhost:3001.
 
 To create an admin, sign up normally, then in the `users` table set `role = 'admin'` and `status = 'active'` for that account.
